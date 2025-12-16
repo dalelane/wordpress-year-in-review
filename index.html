@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 Year In Review : dalelane.co.uk</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section id="hero" class="section hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">2025</h1>
+                <p class="hero-subtitle">Year In Review</p>
+                <div class="hero-tagline">Stats from <a style="color: white;" href="https://dalelane.co.uk/blog">dalelane.co.uk/blog</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="overview" class="section overview-section">
+        <div class="container">
+            <h2 class="section-title">Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card big-stat" data-animate="fade-up">
+                    <div class="stat-value" id="total-posts">0</div>
+                    <div class="stat-label">Posts Published</div>
+                </div>
+                <div class="stat-card big-stat" data-animate="fade-up" data-delay="100">
+                    <div class="stat-value" id="total-words">0</div>
+                    <div class="stat-label">Words Written</div>
+                </div>
+                <div class="stat-card big-stat" data-animate="fade-up" data-delay="200">
+                    <div class="stat-value" id="reading-hours">0</div>
+                    <div class="stat-label">Hours of Reading</div>
+                </div>
+            </div>
+            <div class="highlight-card" data-animate="fade-up" data-delay="300">
+                <div class="highlight-icon">🏆</div>
+                <div class="highlight-content">
+                    <div class="highlight-label">Most Productive Month</div>
+                    <div class="highlight-value" id="productive-month">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="rhythm" class="section rhythm-section">
+        <div class="container">
+            <h2 class="section-title">Writing Rhythm</h2>
+
+            <div class="chart-container" data-animate="fade-up">
+                <h3 class="chart-title">My 2025 Writing Calendar</h3>
+                <div id="calendar-heatmap" class="calendar-heatmap"></div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-container" data-animate="fade-up">
+                    <h3 class="chart-title">Time of Day</h3>
+                    <canvas id="time-of-day-chart"></canvas>
+                </div>
+                <div class="chart-container" data-animate="fade-up" data-delay="100">
+                    <h3 class="chart-title">Day of Week</h3>
+                    <canvas id="day-of-week-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container" data-animate="fade-up">
+                <h3 class="chart-title">Monthly Volume</h3>
+                <canvas id="monthly-volume-chart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section id="topics" class="section topics-section">
+        <div class="container">
+            <h2 class="section-title">What I Wrote About</h2>
+
+            <div class="chart-container" data-animate="fade-up">
+                <h3 class="chart-title">Tag Cloud</h3>
+                <div id="tag-cloud" class="tag-cloud"></div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-container" data-animate="fade-up">
+                    <h3 class="chart-title">Categories</h3>
+                    <canvas id="categories-chart"></canvas>
+                </div>
+                <div class="chart-container" data-animate="fade-up" data-delay="100">
+                    <h3 class="chart-title">Top 10 Tags</h3>
+                    <canvas id="top-tags-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="content" class="section content-section">
+        <div class="container">
+            <h2 class="section-title">Content Length</h2>
+
+            <div class="charts-row">
+                <div class="chart-container" data-animate="fade-up">
+                    <h3 class="chart-title">Post Length</h3>
+                    <canvas id="length-distribution-chart"></canvas>
+                </div>
+                <div class="chart-container" data-animate="fade-up" data-delay="100">
+                    <h3 class="chart-title">Reading Time</h3>
+                    <canvas id="reading-time-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container" data-animate="fade-up">
+                <h3 class="chart-title">Average Words Per Post Over Time</h3>
+                <canvas id="words-over-time-chart"></canvas>
+            </div>
+
+            <div class="stats-grid-small" data-animate="fade-up">
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Average Title Length</div>
+                    <div class="stat-value-small" id="avg-title-length">0</div>
+                    <div class="stat-unit">characters</div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Shortest Title</div>
+                    <div class="stat-value-small" id="shortest-title">0</div>
+                    <div class="stat-unit">characters</div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Longest Title</div>
+                    <div class="stat-value-small" id="longest-title">0</div>
+                    <div class="stat-unit">characters</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="media" class="section media-section">
+        <div class="container">
+            <h2 class="section-title">Media</h2>
+
+            <div class="charts-row">
+                <div class="chart-container" data-animate="fade-up">
+                    <h3 class="chart-title">Media Types</h3>
+                    <canvas id="media-breakdown-chart"></canvas>
+                </div>
+                <div class="chart-container" data-animate="fade-up" data-delay="100">
+                    <h3 class="chart-title">Images Per Post</h3>
+                    <canvas id="image-distribution-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="stats-grid-small" data-animate="fade-up">
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Posts with Code</div>
+                    <div class="stat-value-small" id="code-percentage">0%</div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-label-small">With Code</div>
+                    <div class="stat-value-small" id="posts-with-code">0</div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Without Code</div>
+                    <div class="stat-value-small" id="posts-without-code">0</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="style" class="section style-section">
+        <div class="container">
+            <h2 class="section-title">Writing Style</h2>
+
+            <div class="charts-row">
+                <div class="chart-container" data-animate="fade-up">
+                    <h3 class="chart-title">Punctuation</h3>
+                    <canvas id="punctuation-chart"></canvas>
+                </div>
+                <div class="chart-container" data-animate="fade-up" data-delay="100">
+                    <h3 class="chart-title">Formatting</h3>
+                    <canvas id="formatting-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container" data-animate="fade-up">
+                <h3 class="chart-title">Headings</h3>
+                <canvas id="heading-usage-chart"></canvas>
+            </div>
+
+            <div class="stats-grid-small" data-animate="fade-up">
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Avg Links Per Post</div>
+                    <div class="stat-value-small" id="avg-links">0</div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Posts with Lists</div>
+                    <div class="stat-value-small" id="posts-with-lists">0</div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Posts with Quotes</div>
+                    <div class="stat-value-small" id="posts-with-quotes">0</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="editing" class="section editing-section">
+        <div class="container">
+            <h2 class="section-title">Editing</h2>
+
+            <div class="stats-grid-small" data-animate="fade-up">
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Avg Revisions Per Post</div>
+                    <div class="stat-value-small" id="avg-revisions">0</div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Total Revisions</div>
+                    <div class="stat-value-small" id="total-revisions">0</div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-label-small">Posts with Edits</div>
+                    <div class="stat-value-small" id="posts-with-revisions">0</div>
+                </div>
+            </div>
+
+            <div class="chart-container" data-animate="fade-up">
+                <h3 class="chart-title">Most Edited Posts</h3>
+                <div class="edited-posts-list" id="edited-posts-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="milestones" class="section milestones-section">
+        <div class="container">
+            <h2 class="section-title">Highlights</h2>
+
+            <div class="milestone-grid">
+                <div class="milestone-card" data-animate="fade-up">
+                    <div class="milestone-icon">📏</div>
+                    <div class="milestone-title">Longest Post</div>
+                    <div class="milestone-post-title" id="longest-post-title">Loading...</div>
+                    <div class="milestone-stat" id="longest-post-words">0 words</div>
+                </div>
+
+                <div class="milestone-card" data-animate="fade-up" data-delay="100">
+                    <div class="milestone-icon">⚡</div>
+                    <div class="milestone-title">Shortest Post</div>
+                    <div class="milestone-post-title" id="shortest-post-title">Loading...</div>
+                    <div class="milestone-stat" id="shortest-post-words">0 words</div>
+                </div>
+
+                <div class="milestone-card" data-animate="fade-up" data-delay="200">
+                    <div class="milestone-icon">🖼️</div>
+                    <div class="milestone-title">Most Image-Rich</div>
+                    <div class="milestone-post-title" id="most-images-title">Loading...</div>
+                    <div class="milestone-stat" id="most-images-count">0 images</div>
+                </div>
+
+                <div class="milestone-card" data-animate="fade-up" data-delay="300">
+                    <div class="milestone-icon">💻</div>
+                    <div class="milestone-title">Most Code-Heavy</div>
+                    <div class="milestone-post-title" id="most-code-title">Loading...</div>
+                    <div class="milestone-stat" id="most-code-count">0 code blocks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bonus" class="section bonus-section">
+        <div class="container">
+            <h2 class="section-title">Fun Stats</h2>
+
+            <div class="bonus-grid">
+                <div class="bonus-card" data-animate="fade-up">
+                    <div class="bonus-value" id="total-characters">0</div>
+                    <div class="bonus-label">Total Characters Typed</div>
+                    <div class="bonus-sublabel">(including spaces)</div>
+                </div>
+
+                <div class="bonus-card" data-animate="fade-up" data-delay="100">
+                    <div class="bonus-value" id="question-titles">0</div>
+                    <div class="bonus-label">Titles Ending with "?"</div>
+                    <div class="bonus-sublabel">curious mind at work</div>
+                </div>
+
+                <div class="bonus-card" data-animate="fade-up" data-delay="200">
+                    <div class="bonus-value" id="common-first-word">...</div>
+                    <div class="bonus-label">Most Common First Word</div>
+                    <div class="bonus-sublabel">in titles</div>
+                </div>
+
+                <div class="bonus-card" data-animate="fade-up" data-delay="300">
+                    <div class="bonus-value" id="avg-words-per-post">0</div>
+                    <div class="bonus-label">Average Words Per Post</div>
+                    <div class="bonus-sublabel">consistency is key</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>2025 Year In Review • dalelane.co.uk • Generated 16 December</p>
+        </div>
+    </footer>
+
+    <script src="data/overview.js"></script>
+    <script src="data/timeline.js"></script>
+    <script src="data/topics.js"></script>
+    <script src="data/media-analysis.js"></script>
+    <script src="data/content-stats.js"></script>
+    <script src="data/style-analysis.js"></script>
+    <script src="data/editing.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <script src="assets/main.js"></script>
+</body>
+</html>
